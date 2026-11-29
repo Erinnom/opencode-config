@@ -1,0 +1,7 @@
+node_modules/
+plugin/
+cli.jsonc
+cli.json
+opencode.jsonc
+package-lock.json
+package.json
