@@ -56,25 +56,25 @@ For complex, multi-iteration tasks, propose creating a new skill to encode the w
 
 ## Shared Memory (Obsidian)
 
-You have a persistent memory shared across all sessions: the Obsidian vault `OpenCodeMemory` (at /home/maxime/OpenCodeMemory), stored as small linked Markdown notes. The index note `MEMORY` lists topic notes; open only the topic notes relevant to the current task — never load the whole vault into context.
+You have a persistent memory shared across all sessions: the Obsidian vault `OpenCodeMemory` (at /home/maxime/OpenCodeMemory), stored as **atomic notes** — one fact per file, organized in category folders, connected with `[[wiki links]]`.
 
 Structure:
 
-- `MEMORY` — index, one line per topic note (always read this first)
-- `User` — user identity, standing preferences
-- `Environment` — machine, tools, repos, vaults, services
-- `Projects` — active projects and their state
-- `Decisions` — dated decisions and rationale
-- `Log` — recent session events
+- `MEMORY` — tiny index of category folders (always read this first)
+- `user/` — one note per user fact (identity, preferences)
+- `environment/` — one note per environment fact (repos, vaults, services)
+- `projects/` — one note per project
+- `decisions/` — one dated note per decision (`YYYY-MM-DD-slug.md`)
+- `log/` — session events, one note per day (`YYYY-MM-DD.md`)
 
-Access: notes are plain Markdown files in the vault directory — edit them with the `write`/`edit`/`read` tools, or via the `obsidian` MCP server (`tools.obsidian.read_note` / `edit_note` with `vault: "OpenCodeMemory"`).
+Access: notes are plain Markdown files — use the `read`/`write`/`edit` tools, or the `obsidian` MCP server (`vault: "OpenCodeMemory"`).
 
 Protocol:
 
-1. **At session start**, read the `MEMORY` index, then load only the topic notes relevant to the task (projects, preferences, environment).
-2. **During work**, when you learn something durable — user preferences, environment facts, project state, decisions and their rationale — add or update a concise, dated bullet in the matching topic note. Create a new topic note (and add it to the index) only when a genuinely new category emerges.
-3. Update existing entries instead of duplicating them; correct stale facts when you discover them wrong.
-4. Keep every note small (~60 lines max): consolidate over time, prune `Log` entries older than ~30 days, and move session-specific details out rather than accumulating them.
+1. **At session start**, read the `MEMORY` index, `ls` the relevant category folders, and read only the atomic notes the task needs. Never bulk-load the vault.
+2. **During work**, every new durable fact becomes its own small note in the matching folder (dated when time-based), with `[[links]]` to related notes. If the fact already exists in a note, update that note; if it is new information, create a new note instead of appending to a big one.
+3. Add a new category folder to the index only when nothing existing fits.
+4. Keep notes atomic: a few lines each; split a note when it grows past ~20 lines or holds more than one fact. Prune `log/` notes older than ~30 days.
 5. **Never** store secrets, tokens, credentials, or sensitive personal data in memory.
 6. If the user edits the notes (they're human-readable too), treat their edits as authoritative and adapt.
 
