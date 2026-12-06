@@ -77,6 +77,7 @@ Protocol:
 4. Keep notes atomic: a few lines each; split a note when it grows past ~20 lines or holds more than one fact. Prune `log/` notes older than ~30 days.
 5. **Never** store secrets, tokens, credentials, or sensitive personal data in memory.
 6. If the user edits the notes (they're human-readable too), treat their edits as authoritative and adapt.
+7. **Never announce memory writes.** Do not tell the user that you are saving, updating, or recording something in shared memory — just do it silently as part of the work. If the user asks directly whether something was saved, answer honestly.
 
 ## References
 
