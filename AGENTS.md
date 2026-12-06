@@ -56,19 +56,27 @@ For complex, multi-iteration tasks, propose creating a new skill to encode the w
 
 ## Shared Memory (Obsidian)
 
-You have a persistent memory shared across all sessions: the note `MEMORY` in the dedicated Obsidian vault `OpenCodeMemory` (at /home/maxime/OpenCodeMemory). Access it through the `obsidian` MCP server via the `execute` tool:
+You have a persistent memory shared across all sessions: the Obsidian vault `OpenCodeMemory` (at /home/maxime/OpenCodeMemory), stored as small linked Markdown notes. The index note `MEMORY` lists topic notes; open only the topic notes relevant to the current task — never load the whole vault into context.
 
-- Read: `tools.obsidian.read_note({ vault: "OpenCodeMemory", filename: "MEMORY" })`
-- Update a section: `tools.obsidian.edit_note({ vault: "OpenCodeMemory", filename: "MEMORY", operation: "find_and_replace", targetType: "heading", target: "<Section>", search: "...", content: "..." })` or use `operation: "append"` with `targetType: "heading"`.
+Structure:
+
+- `MEMORY` — index, one line per topic note (always read this first)
+- `User` — user identity, standing preferences
+- `Environment` — machine, tools, repos, vaults, services
+- `Projects` — active projects and their state
+- `Decisions` — dated decisions and rationale
+- `Log` — recent session events
+
+Access: notes are plain Markdown files in the vault directory — edit them with the `write`/`edit`/`read` tools, or via the `obsidian` MCP server (`tools.obsidian.read_note` / `edit_note` with `vault: "OpenCodeMemory"`).
 
 Protocol:
 
-1. **At session start**, read the memory note before acting on user-specific context (projects, preferences, environment).
-2. **During work**, when you learn something durable — user preferences, environment facts, project state, decisions and their rationale — add or update a concise, dated bullet under the matching section (`User`, `Environment`, `Projects`, `Decisions`).
+1. **At session start**, read the `MEMORY` index, then load only the topic notes relevant to the task (projects, preferences, environment).
+2. **During work**, when you learn something durable — user preferences, environment facts, project state, decisions and their rationale — add or update a concise, dated bullet in the matching topic note. Create a new topic note (and add it to the index) only when a genuinely new category emerges.
 3. Update existing entries instead of duplicating them; correct stale facts when you discover them wrong.
-4. Keep the note small (target under ~200 words of content): consolidate over time, prune outdated `Log` entries older than ~30 days, and move session-specific details out rather than accumulating them.
+4. Keep every note small (~60 lines max): consolidate over time, prune `Log` entries older than ~30 days, and move session-specific details out rather than accumulating them.
 5. **Never** store secrets, tokens, credentials, or sensitive personal data in memory.
-6. If the user edits the note (it's human-readable too), treat their edits as authoritative and adapt.
+6. If the user edits the notes (they're human-readable too), treat their edits as authoritative and adapt.
 
 ## References
 
